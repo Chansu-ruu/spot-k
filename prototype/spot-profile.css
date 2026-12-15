@@ -1,0 +1,56 @@
+/* Profile shares Learn's white, navy and bright blue visual system. */
+.spot-profile { width:100%; min-width:0; min-height:840px; background:#fdfdff; color:#0c1931; font-family:'Plus Jakarta Sans','Noto Sans JP','Noto Sans KR',sans-serif; }
+.spot-profile .spot-profile-body { display:flex; flex-direction:column; gap:20px; padding:12px 18px 25px; min-width:0; }
+.spot-profile-body>h2 { margin:4px 0 1px; color:#08152c; font-size:44px; line-height:1.1; letter-spacing:-2px; font-weight:800; }
+.spot-profile-identity-card { display:flex; align-items:center; gap:17px; width:100%; min-width:0; min-height:88px; padding:12px 16px; border:1px solid #e2e8f2; border-radius:20px; background:#fff; text-align:left; box-shadow:0 5px 12px #1b335c05; }
+.spot-profile-photo { position:relative; display:grid; place-items:center; flex:none; width:60px; height:60px; border-radius:50%; color:#0757ff; background:#edf3ff; }
+.spot-profile-photo>img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.spot-profile-photo>span:not(.spot-profile-photo-edit)>svg { width:32px; height:32px; }
+.spot-profile-photo-edit { display:grid; place-items:center; position:absolute; right:-3px; bottom:-1px; width:24px; height:24px; border:2px solid white; border-radius:50%; background:#0856ff; color:white; }
+.spot-profile-photo-edit svg { width:12px; height:12px; }
+.spot-profile-identity { min-width:0; flex:1; }
+.spot-profile-identity strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#0c1931; font-size:23px; font-weight:800; letter-spacing:-.8px; }
+.spot-profile-identity small { display:block; margin-top:7px; color:#0757ff; font-size:12px; font-weight:600; }
+.spot-profile-chevron { flex:none; margin-left:auto; color:#8592a8; font-size:25px; line-height:1; }
+.spot-profile-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:12px 0; border:1px solid #e2e8f2; border-radius:18px; background:#f9fbff; }
+.spot-profile-stats>div { display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; border-left:1px solid #e0e7f2; }
+.spot-profile-stats>div:first-child { border:0; }
+.spot-profile-stat-icon { color:#0856ff; }
+.spot-profile-stat-icon svg { width:20px; height:20px; }
+.spot-profile-stats strong { display:flex; align-items:baseline; gap:2px; color:#0b1931; font-size:25px; line-height:1; letter-spacing:-.7px; font-weight:800; }
+.spot-profile-stats strong small { color:#929caf; font-size:12px; letter-spacing:0; font-weight:500; }
+.spot-profile-stats>div>span:last-child { color:#8691a5; font-size:10px; white-space:nowrap; }
+.spot-profile-pocket { min-width:0; }
+.spot-profile-section-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:13px; }
+.spot-profile-section-head h3 { display:flex; align-items:center; gap:7px; font-size:17px; font-weight:800; letter-spacing:-.6px; }
+.spot-profile-section-head h3>span { display:grid; place-items:center; min-width:21px; height:21px; padding:2px 5px; border-radius:7px; background:#edf3ff; color:#0856ff; font-size:10px; letter-spacing:0; }
+.spot-profile-view-all { display:flex; align-items:center; gap:5px; min-height:35px; padding:3px 0 3px 5px; background:none; color:#0856ff; font-size:11px; font-weight:700; }
+.spot-profile-view-all svg { width:15px; height:15px; }
+.spot-profile-words { display:grid; gap:9px; }
+.spot-profile-word { display:flex; align-items:center; gap:10px; padding:8px; border:1px solid #e5eaf3; border-radius:15px; background:#fff; }
+.spot-profile-word-main { display:flex; align-items:center; flex:1; gap:11px; min-width:0; padding:0; background:none; text-align:left; }
+.spot-profile-word-main>img { width:42px; height:42px; flex:none; border-radius:11px; object-fit:cover; background:#edf1f8; }
+.spot-profile-word-main>span { min-width:0; }
+.spot-profile-word-main strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#0c1931; font-size:18px; line-height:1.25; font-weight:800; }
+.spot-profile-word-main small { display:block; margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#8290a6; font-size:11px; }
+.spot-profile-audio { display:grid; place-items:center; flex:none; width:36px; height:36px; padding:0; border-radius:50%; background:#edf3ff; color:#0856ff; }
+.spot-profile-audio svg { width:18px; height:18px; }
+.spot-profile-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:138px; padding:18px; border:1px dashed #dbe3f0; border-radius:17px; background:#fafbfe; text-align:center; }
+.spot-profile-empty>span { display:grid; place-items:center; width:36px; height:36px; margin-bottom:9px; background:#edf3ff; border-radius:50%; color:#0856ff; }
+.spot-profile-empty>span svg { width:18px; height:18px; }
+.spot-profile-empty strong { font-size:13px; font-weight:700; }
+.spot-profile-empty p { margin-top:5px; color:#8b95a8; font-size:10px; line-height:1.5; }
+.spot-profile-practice { display:flex; align-items:center; justify-content:center; gap:14px; width:100%; min-height:51px; padding:12px 16px; border-radius:13px; background:#0856ff; color:white; font-size:16px; font-weight:800; letter-spacing:-.6px; box-shadow:0 4px 10px #0856ff1c; }
+.spot-profile-practice svg { width:22px; height:22px; }
+.spot-profile-links { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.spot-profile-link { display:flex; align-items:center; gap:8px; min-height:58px; min-width:0; padding:11px; border:1px solid #e1e7f1; border-radius:13px; background:white; text-align:left; }
+.spot-profile-link>span:first-child { display:grid; place-items:center; width:32px; height:32px; flex:none; border-radius:50%; background:#edf3ff; color:#0856ff; }
+.spot-profile-link svg { width:18px; height:18px; }
+.spot-profile-link strong { min-width:0; color:#0c1931; font-size:11px; line-height:1.4; font-weight:800; letter-spacing:-.3px; }
+.spot-profile-link .spot-profile-chevron { font-size:21px; }
+.spot-profile .tab-bar { position:sticky; bottom:0; flex:none; margin-top:auto; padding:7px 10px max(8px,env(safe-area-inset-bottom)); gap:8px; border-top:1px solid #e8ecf4; background:#fff; }
+.spot-profile .tab { min-height:55px; border-radius:16px; color:#828897; font-size:11px; font-weight:500; }
+.spot-profile .tab.active { background:#edf3ff; color:#0856ff; }
+.spot-profile .tab svg { width:23px; height:23px; }
+@media(max-width:520px) { .spot-profile { min-height:100dvh; } .spot-profile .spot-profile-body { gap:14px; padding-bottom:20px; } }
+@media(max-width:360px) { .spot-profile .spot-profile-body { padding-inline:14px; } .spot-profile-identity-card { padding:14px; gap:12px; } .spot-profile-identity strong { font-size:21px; } .spot-profile-link { padding:9px; gap:6px; } .spot-profile-link>span:first-child { width:28px; height:28px; } }

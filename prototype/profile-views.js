@@ -1,0 +1,83 @@
+/* HTML views use the application's existing delegated actions and persistence. */
+(() => {
+ 'use strict';
+ const P=GanpanProfile,C=GanpanCore;
+ const label=value=>value[0].toUpperCase()+value.slice(1);
+ const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const profilePhoto=(identity,icon)=>identity.photoDataUrl?`<img src="${identity.photoDataUrl}" alt="Your profile photo">`:`<span aria-hidden="true">${icon('user')}</span>`;
+
+ function streakPanel(state){const s=P.streak(state);return `<div class="streak-panel"><span class="streak-fire" aria-hidden="true">✦</span><div><strong>${s.current}-day streak</strong><span>${s.today?'Today’s learning is complete':s.current?'Keep it going with one sign today':'Start with one sign today'}</span></div><small>BEST ${s.best}</small></div>`;}
+ function shortcut(button,icon,title,copy,action){return button(`<span class="shortcut-icon">${icon}</span><span><strong>${title}</strong>${copy?`<small>${copy}</small>`:''}</span><span aria-hidden="true">→</span>`,action,'shortcut');}
+ function featurePhoto(category='all'){
+  const card=C.CARDS.find(c=>C.photoReady(c)&&(category==='all'||c.category===category));
+  return card?.image?`<img src="${card.image}" alt="A Korean street sign" loading="eager">`:'<span class="scene-placeholder" aria-hidden="true">가</span>';
+ }
+ function home({state,tabs,button,icon,errorBox,audioError,atlasSummary}){
+  const identity=state.identity||{nickname:'',photoDataUrl:null},nickname=esc(identity.nickname||'Explorer');
+  const days=P.streak(state).current,total=C.CARDS.filter(C.photoReady).length,studied=Math.min(C.stats(state).total,total);
+  const active=state.session?.status==='active'||!!state.session?.pendingMeaning;
+  const collected=atlasSummary?.totalCount||0,progress=total?Math.min(100,studied/total*100):0;
+  const dailyLabel=window.GanpanI18n?.current()==='ja'?'キンパ':'Gimbap';
+  const flame='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2c1 5-3 6-3 9-2-1-2-3-2-4-3 3-5 6-4 10a8 8 0 0 0 16-1c0-3-2-6-4-8 0 3-1 4-2 4 1-4 0-7-1-10Z"/></svg>';
+  const bookmark='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4Z"/></svg>';
+  return `<section class="app-page home-page spot-home">
+    <header class="spot-home-header"><strong class="spot-wordmark"><img src="assets/spot-k-icon.png" alt="" width="44" height="44">K-Spot</strong><div>${button(`<span aria-hidden="true">🔥</span> ${days}`,'progress','spot-streak',`aria-label="${days} day learning streak"`)}${button(profilePhoto(identity,icon),'my','spot-avatar','aria-label="Open profile"')}</div></header>
+    <div class="page-body spot-home-body">
+      <div class="spot-greeting"><p>${`Hello, ${nickname}`}</p><h2><span>Ready to learn</span><br><span class="spot-blue">a new sign?</span></h2></div>
+      <div class="spot-stats" aria-label="Your learning progress">
+        <div class="spot-stat spot-stat-learned"><strong>${studied}<small> / ${total}</small></strong><div class="spot-track" role="progressbar" aria-label="Signs learned" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${studied}"><i style="width:${progress}%"></i></div><span>Learned</span></div>
+        <div class="spot-stat"><strong>${flame}${days}</strong><span>Day streak</span></div>
+        <div class="spot-stat"><strong>${bookmark}${collected}</strong><span>In collection</span></div>
+      </div>
+      ${button(`<img src="assets/generated-gimbap.png" alt="A gimbap storefront on a Korean street at dusk" loading="eager"><span class="spot-daily-shade"></span><span class="spot-daily-copy"><small>DAILY SIGN</small><strong data-i18n-ignore>${dailyLabel}</strong></span><span class="spot-daily-arrow">${icon('arrow')}</span>`,active?'resume':'start','spot-daily',`aria-label="${active?'Resume':'Start'} lesson"`)}
+      <div class="spot-actions">${button(`<span class="spot-action-icon">${icon('camera')}</span><span class="spot-action-copy"><strong>Scan</strong><small>ADD TO COLLECTION</small></span><span class="spot-chevron" aria-hidden="true">›</span>`,'atlas-new-scan','spot-action')}${button(`<span class="spot-action-icon">${icon('grid')}</span><span class="spot-action-copy"><strong>Collection</strong><small>YOUR SIGNS</small></span><span class="spot-chevron" aria-hidden="true">›</span>`,'atlas','spot-action')}</div>
+      ${audioError||errorBox()?`<div class="spot-home-error">${errorBox(audioError)}${errorBox()}</div>`:''}
+    </div>${tabs('home')}</section>`;
+ }
+ function learn({state,tabs,button,icon,errorBox}){
+  const active=state.session?.status==='active'||!!state.session?.pendingMeaning;
+  const featured=C.CARDS.find(c=>C.photoReady(c)&&(state.category==='all'||c.category===state.category));
+  const searchIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>';
+  const bookmark='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4Z"/></svg>';
+  return `<section class="app-page learn-page spot-learn">
+    <header class="spot-learn-header"><strong class="spot-learn-brand"><img src="assets/spot-k-icon.png" alt="" width="40" height="40">K-Spot</strong><div class="spot-learn-tools"><details class="spot-learn-search"><summary aria-label="Search signs">${searchIcon}</summary><div class="spot-learn-search-popover"><label for="learn-search">Search signs</label><input id="learn-search" type="search" placeholder="Korean or meaning" autocomplete="off"><div id="learn-search-results" aria-live="polite"></div></div></details>${button(icon('chart'),'progress','spot-learn-tool','aria-label="Learning history"')}</div></header>
+    <div class="page-body spot-learn-body"><h2>Learn</h2>
+      <div class="spot-learn-categories" aria-label="Choose a category">${C.CATEGORIES.map(cat=>button(`${icon(cat.icon)}<span>${cat.id==='all'?'All':cat.label}</span>`,'category','spot-learn-category',`data-category="${cat.id}" aria-pressed="${state.category===cat.id}"`)).join('')}</div>
+      ${featured?button(`<img src="${esc(featured.image)}" alt="${esc(featured.ko)} sign on a Korean street" loading="eager"><span class="spot-learn-shade"></span><span class="spot-learn-duration">${icon('clock')}<span>3 min</span></span><span class="spot-learn-copy"><small>DAILY SIGN</small><strong lang="ko">${esc(featured.ko)}</strong><span>${esc(featured.meaning)}</span></span><span class="spot-learn-arrow">${icon('arrow')}</span>`,active?'resume':'start','spot-learn-hero',`aria-label="${active?'Resume':'Start'} lesson"`):'<div class="empty">No signs here yet</div>'}
+      <div class="spot-learn-start">${button(`Start lesson ${icon('arrow')}`,'start','spot-learn-primary')}${button(`Continue ${icon('arrow')}`,'resume','spot-learn-continue',active?'':'disabled title="Start a lesson first"')}</div>
+      <div class="spot-learn-links">${button(`<span class="spot-learn-link-icon">${bookmark}</span><strong>Saved</strong><span class="spot-learn-chevron" aria-hidden="true">›</span>`,'collection','spot-learn-link')}${button(`<span class="spot-learn-link-icon">${icon('quiz')}</span><strong>Quiz</strong><span class="spot-learn-chevron" aria-hidden="true">›</span>`,'quiz','spot-learn-link')}</div>
+      ${errorBox()}
+    </div>${tabs('learn')}</section>`;
+ }
+ function my({state,tabs,button,icon,errorBox,audioButton,audioError,atlasSummary}){
+  const streak=P.streak(state),savedCards=C.savedCards(state),saved=savedCards.slice(0,2);
+  const identity=state.identity||{nickname:'',photoDataUrl:null},nickname=identity.nickname?esc(identity.nickname):'Explorer';
+  const total=C.CARDS.filter(C.photoReady).length,learned=Math.min(C.stats(state).total,total),collected=atlasSummary?.totalCount||0;
+  const bookmark='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4Z"/></svg>';
+  const pocket=saved.length?saved.map(c=>`<div class="spot-profile-word">${button(`<img src="${esc(c.image)}" alt=""><span><strong lang="ko">${esc(c.ko)}</strong><small>${esc(c.meaning)}</small></span>`,'word','spot-profile-word-main',`data-id="${c.id}" data-origin="my"`)}${audioButton(c,'spot-profile-audio')}</div>`).join(''):`<div class="spot-profile-empty"><span>${bookmark}</span><strong>No saved words yet</strong><p>Save a sign to review it here.</p></div>`;
+  return `<section class="app-page my-page spot-profile">
+    <header class="spot-learn-header"><strong class="spot-learn-brand"><img src="assets/spot-k-icon.png" alt="" width="40" height="40">K-Spot</strong><div class="spot-learn-tools">${button(icon('chart'),'progress','spot-learn-tool','aria-label="Learning history"')}${button(icon('gear'),'settings','spot-learn-tool','aria-label="Settings"')}</div></header>
+    <div class="page-body spot-profile-body"><h2>Profile</h2>
+      ${button(`<span class="spot-profile-photo">${profilePhoto(identity,icon)}<span class="spot-profile-photo-edit">${icon('camera')}</span></span><span class="spot-profile-identity"><strong data-i18n-ignore>${nickname}</strong><small>Edit profile</small></span><span class="spot-profile-chevron" aria-hidden="true">›</span>`,'edit-profile','spot-profile-identity-card','aria-label="Edit profile"')}
+      <div class="spot-profile-stats" aria-label="Your learning progress"><div><span class="spot-profile-stat-icon">${icon('book')}</span><strong>${learned}<small> / ${total}</small></strong><span>Learned</span></div><div><span class="spot-profile-stat-icon">${icon('clock')}</span><strong>${streak.current}</strong><span>Day streak</span></div><div><span class="spot-profile-stat-icon">${icon('grid')}</span><strong>${collected}</strong><span>In collection</span></div></div>
+      <section class="spot-profile-pocket"><div class="spot-profile-section-head"><h3>Saved words <span>${savedCards.length}</span></h3>${button('View all '+icon('arrow'),'collection','spot-profile-view-all')}</div><div class="spot-profile-words">${pocket}</div></section>
+      ${savedCards.some(C.photoReady)?button(`Practice saved signs ${icon('arrow')}`,'review-saved','spot-profile-practice'):button(`Start learning ${icon('arrow')}`,'learn','spot-profile-practice')}
+      <div class="spot-profile-links">${button(`<span>${bookmark}</span><strong>Favorites</strong><span class="spot-profile-chevron" aria-hidden="true">›</span>`,'favorites','spot-profile-link')}${button(`<span>${icon('chart')}</span><strong>Learning history</strong><span class="spot-profile-chevron" aria-hidden="true">›</span>`,'progress','spot-profile-link')}</div>
+      ${errorBox(audioError)}${errorBox()}
+    </div>${tabs('my')}</section>`;
+ }
+ function editProfile({draft,header,button,icon,errorBox,profileError,photoBusy}){
+  const identity=draft||{nickname:'',photoDataUrl:null};
+  return `<section class="app-page profile-editor-page">${header('Edit profile',true)}<div class="page-body"><div class="profile-editor-photo">${profilePhoto(identity,icon)}</div><div class="profile-photo-actions">${button('Choose photo','pick-gallery','secondary',photoBusy?'disabled':'')}${button('Take photo','pick-camera','secondary',photoBusy?'disabled':'')}</div><input class="sr-only" id="profile-gallery" type="file" accept="image/*" aria-label="Choose profile photo from gallery"><input class="sr-only" id="profile-camera" type="file" accept="image/*" capture="user" aria-label="Take profile photo with camera">${identity.photoDataUrl?button('Remove photo','remove-profile-photo','text-button profile-remove'):''}${photoBusy?'<p class="profile-helper" role="status">Preparing photo…</p>':''}<label class="profile-name-label" for="profile-nickname">Nickname</label><input id="profile-nickname" class="profile-name-input" type="text" maxlength="20" autocomplete="nickname" placeholder="Your nickname" value="${esc(identity.nickname)}"><p class="profile-helper">Your photo stays in this browser.</p>${errorBox(profileError)}</div><div class="page-actions">${button('Save profile','save-profile','primary',photoBusy?'disabled':'')}${button('Cancel','cancel-profile','text-button')}</div></section>`;
+ }
+ function rewardPanel(state,button){
+  const p=B.progress(state);return `<div class="bara-reward-summary"><div><span class="reward-kicker">BARA’S WARDROBE · ${p.earned.length}/${B.rewards.length}</span><strong>${p.next?p.next.name+' at '+p.next.days+' study '+(p.next.days===1?'day':'days'):'All outfits unlocked!'}</strong><span>${p.next?p.days+' / '+p.next.days+' days · Keep learning, keep styling.':'Keep exploring Korea together.'}</span></div>${button('Dress up →','avatar','text-button')}${p.next?`<progress value="${p.days}" max="${p.next.days}" aria-label="Study days toward next outfit"></progress>`:''}</div>`;
+ }
+ function avatar({state,draft,group='fur',header,tabs,button,errorBox}){
+  const s=P.streak(state),p=B.progress(state),keys=group==='fur'?['fur']:['hat','eyewear','neck'];
+  const names={caramel:'Caramel',cream:'Cream',cocoa:'Cocoa',none:'None',bandana:'Lilac bandana',bucket:'Bucket hat',orange:'Tangerine',crown:'Crown',sunglasses:'Sunny shades',scarf:'Cozy scarf'};
+  return `<section class="app-page avatar-page bara-studio">${header('Your Bara')}<div class="page-body"><div class="avatar-editor-preview">${B.avatarSVG(draft,s.mood)}<span class="avatar-preview-label">BARA’S DRESSING ROOM</span><span class="bara-studio-name">바라바라</span></div><div class="avatar-groups" role="group" aria-label="Customize Bara">${[['fur','Coat'],['outfits','Outfits']].map(([key,title])=>button(title,'avatar-group','avatar-group',`data-group="${key}" aria-pressed="${group===key}"`)).join('')}</div><div class="avatar-fields">${keys.map(key=>`<fieldset class="avatar-options"><legend>${{fur:'Choose a coat',hat:'Hats',eyewear:'Glasses',neck:'Neckwear'}[key]}</legend><div>${B.choices[key].map(value=>{const unlocked=B.unlocked(state,key,value),reward=B.rewards.find(r=>r.slot===key&&r.id===value);return button(`<span class="${key==='fur'?'avatar-color':'avatar-mini'}" aria-hidden="true" ${key==='fur'?`style="--swatch:${B.colors[value]}"`:''}>${key==='fur'?'':B.avatarSVG({...draft,[key]:value},'happy')}</span><span>${names[value]}</span><small>${unlocked?(draft[key]===value?'Wearing':reward?'Unlocked':'Starter'):'Locked · '+reward.days+' days'}</small>`,'avatar-option','avatar-choice'+(unlocked?'':' item-locked'),`data-key="${key}" data-value="${value}" aria-pressed="${draft[key]===value}" ${unlocked?'':'disabled'}`);}).join('')}</div></fieldset>`).join('')}</div><details class="reward-rules"><summary>How to earn outfits · ${p.days} study days</summary><p>A saved swipe or a correct quiz answer makes a study day. Each day counts once. Practice cards and camera scans don’t count.</p><p>1 day: shades · 3: hat · 5: scarf · 7: tangerine · 10: crown. Days don’t have to be consecutive. Earned outfits stay yours, even after a break or an undo. No purchases.</p></details>${errorBox()}</div><div class="page-actions">${button('Save Bara','avatar-save')}${button('Cancel','avatar-cancel','text-button')}</div>${state.onboardingDone?tabs('my'):''}</section>`;
+ }
+ function favorites({state,header,tabs,button,errorBox}){const cards=state.favorites.map(id=>C.CARDS.find(c=>c.id===id)).filter(Boolean);return `<section class="app-page favorites-page">${header('Favorites')}<div class="page-body"><p class="list-count">${cards.length} saved signs</p><div class="saved-list">${cards.map(c=>`<div class="favorite-item">${button(`${c.image?`<img src="${c.image}" alt="">`:'<span class="pending-thumb" aria-hidden="true">⌁</span>'}<span><strong lang="ko">${c.ko}</strong><span>${c.meaning}</span></span>`,'word','saved-word',`data-id="${c.id}" data-origin="favorites"`)}${button('★','favorite','favorite-remove',`data-id="${c.id}" aria-label="Remove ${c.meaning} from favorites" aria-pressed="true"`)}</div>`).join('')}</div>${!cards.length?`<div class="empty"><span class="favorite-empty" aria-hidden="true">☆</span><h3>No favorites yet</h3><p>Tap ☆ on a sign to keep it here.</p>${button('Explore signs','learn','secondary')}</div>`:''}${errorBox()}</div>${tabs('my')}</section>`;}
+ window.GanpanViews={home,learn,my,editProfile,favorites};
+})();

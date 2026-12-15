@@ -1,0 +1,83 @@
+.new-home { background: #f9f9ff; color: #131b2e; }
+.new-home .home-gnb { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 10px 14px 8px; background: #f9f9ff; }
+.new-home .home-logo { color: #111827; font-size: 20px; font-weight: 900; letter-spacing: -.055em; }
+.new-home .home-logo span { color: #d40c47; }
+.new-home .home-gnb > div { display: flex; align-items: center; gap: 8px; }
+.new-home .home-streak-top, .new-home .home-profile-shortcut { display: grid; place-items: center; min-height: 36px; border-radius: 999px; background: #e9ebf7; font-size: 13px; font-weight: 850; }
+.new-home .home-streak-top { padding: 0 13px; }
+.new-home .home-profile-shortcut { width: 36px; background: #b90043; color: #fff; }
+.new-home .home-profile-shortcut svg { width: 18px; height: 18px; }
+.new-home .home-body { padding: 8px 12px 25px; }
+.new-home .home-greeting-card, .new-home .home-daily-card, .new-home .home-action-card { border: 1px solid #f0f1f8; background: #fff; box-shadow: 0 3px 0 #e8eaf3, 0 10px 26px #1c214d0a; }
+.new-home .home-greeting-card { padding: 18px 19px 20px; border-radius: 31px; }
+.new-home .home-profile-line { display: flex; align-items: center; gap: 10px; }
+.new-home .home-avatar { display: grid; place-items: center; flex: none; width: 52px; height: 52px; overflow: hidden; border: 3px solid #fff; border-radius: 50%; background: #fff0f5; box-shadow: 0 0 0 1px #e9ebf4; color: #ba0644; }
+.new-home .home-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.new-home .home-avatar svg { width: 24px; height: 24px; }
+.new-home .home-identity { min-width: 0; flex: 1; }
+.new-home .home-identity strong { display: block; overflow: hidden; color: #111827; font-size: 16px; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
+.new-home .home-identity span { display: block; margin-top: 3px; color: #7a5865; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.new-home .home-streak-pill { flex: none; padding: 8px 10px; border-radius: 999px; background: #fff4d8; color: #513c00; font-size: 10px; font-weight: 850; white-space: nowrap; }
+.new-home .home-greeting-card h2 { margin-top: 17px; color: #111827; font-size: 19px; font-weight: 900; letter-spacing: -.05em; line-height: 1.2; }
+.new-home .home-greeting-card p { margin-top: 4px; color: #885b6a; font-size: 11px; line-height: 1.5; }
+.new-home .home-daily-card { margin-top: 20px; padding: 16px; border-radius: 31px; }
+.new-home .home-daily-head { display: flex; justify-content: space-between; align-items: center; margin: 1px 4px 13px; font-size: 11px; }
+.new-home .home-daily-head strong { color: #b60040; font-size: 10px; font-weight: 900; letter-spacing: .035em; }
+.new-home .home-daily-head strong span { font-size: 13px; }
+.new-home .home-daily-head > span { color: #4e3541; font-weight: 800; }
+.new-home .home-daily-image { position: relative; height: 240px; isolation: isolate; overflow: hidden; border-radius: 27px; background: #d9d9e3; }
+.new-home .home-daily-image > img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.new-home .home-daily-shade { position: absolute; inset: 28% 0 0; background: linear-gradient(transparent, #11131ad6); pointer-events: none; }
+.new-home .home-daily-source { position: absolute; top: 11px; right: 12px; padding: 5px 8px; border-radius: 999px; background: #111827ac; color: #fff; font-size: 9px; font-weight: 800; }
+.new-home .home-daily-copy { position: absolute; right: 16px; bottom: 16px; left: 16px; color: #fff; }
+.new-home .home-pronounce { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 25px; padding: 4px 10px; border-radius: 999px; background: #fff; color: #6b1f39; font-size: 10px; font-weight: 800; }
+.new-home .home-pronounce svg { width: 13px; height: 13px; color: #ce1551; }
+.new-home .home-daily-copy h3 { margin-top: 8px; color: #fff; font-size: 28px; font-weight: 900; line-height: 1.18; text-shadow: 0 2px 8px #0009; }
+.new-home .home-daily-copy p { margin-top: 4px; color: #fff; font-size: 12px; font-weight: 700; }
+.new-home .home-lesson-cta { min-height: 56px; margin-top: 16px; border-radius: 999px; background: #be003f; box-shadow: 0 5px 0 #8d002f, 0 12px 22px #be003f2c; font-size: 14px; font-weight: 900; }
+.new-home .home-lesson-cta:hover { background: #ad0039; }
+.new-home .home-action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 22px; }
+.new-home .home-action-card { display: flex; flex-direction: column; align-items: stretch; min-width: 0; min-height: 148px; padding: 15px 14px; border-radius: 27px; text-align: left; }
+.new-home .home-action-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+.new-home .home-action-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
+.new-home .home-action-icon.scan { background: #fde8ee; color: #be003f; }
+.new-home .home-action-icon.dex { background: #c8fbdc; color: #008b53; }
+.new-home .home-action-icon svg { width: 20px; height: 20px; }
+.new-home .home-action-top small { max-width: 85px; overflow: hidden; padding: 4px 7px; border-radius: 999px; background: #eceeff; color: #57426a; font-size: 9px; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+.new-home .home-action-card:nth-child(2) .home-action-top small { background: #fff2c8; color: #725500; }
+.new-home .home-action-card > strong, .new-home .home-dex-heading { margin-top: auto; }
+.new-home .home-action-card > strong, .new-home .home-dex-heading strong { font-size: 15px; font-weight: 900; }
+.new-home .home-action-card > span:last-child:not(.home-dex-progress) { margin-top: 3px; color: #7a5865; font-size: 10px; line-height: 1.35; }
+.new-home .home-dex-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+.new-home .home-dex-heading b { color: #00895a; font-size: 11px; white-space: nowrap; }
+.new-home .home-dex-progress { display: block; height: 7px; margin-top: 8px; overflow: hidden; border-radius: 999px; background: #e6eaf4; }
+.new-home .home-dex-progress i { display: block; height: 100%; border-radius: inherit; background: #008f5c; }
+.new-home .home-review-heading { display: flex; align-items: center; justify-content: space-between; margin: 26px 5px 12px; }
+.new-home .home-review-heading h3 { font-size: 17px; font-weight: 900; letter-spacing: -.04em; }
+.new-home .home-review-all { padding: 6px; background: transparent; color: #ba0042; font-size: 11px; font-weight: 850; }
+.new-home .home-review-scroll { display: flex; gap: 9px; overflow-x: auto; padding: 0 2px 6px; scrollbar-width: none; }
+.new-home .home-review-scroll::-webkit-scrollbar { display: none; }
+.new-home .home-review-item { display: flex; align-items: center; min-width: 196px; max-width: 220px; min-height: 68px; padding: 7px; border-radius: 999px; background: #fff; box-shadow: 0 4px 0 #ebeef6; }
+.new-home .home-review-word { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; background: transparent; text-align: left; }
+.new-home .home-review-word img { width: 49px; height: 49px; flex: none; border-radius: 11px; object-fit: cover; }
+.new-home .home-review-word span { min-width: 0; }
+.new-home .home-review-word strong { display: block; overflow: hidden; font-size: 14px; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
+.new-home .home-review-word small { display: block; overflow: hidden; margin-top: 2px; color: #865b6a; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.new-home .home-review-audio { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: #f0f1fb; color: #775b6b; }
+.new-home .home-review-audio svg { width: 15px; height: 15px; }
+.new-home .home-review-note { margin: 10px 4px 0; color: #939baa; font-size: 10px; }
+.new-home .tab-bar { background: #fff; }
+.learn-quick-link { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+@media (max-width: 375px) {
+  .new-home .home-body { padding-left: 9px; padding-right: 9px; }
+  .new-home .home-greeting-card { padding-left: 15px; padding-right: 15px; }
+  .new-home .home-streak-pill { padding: 7px; font-size: 9px; }
+  .new-home .home-identity strong { font-size: 14px; }
+  .new-home .home-daily-image { height: 218px; }
+  .new-home .home-action-card { padding: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-home .home-lesson-cta, .new-home .home-action-card { transition: none; }
+}

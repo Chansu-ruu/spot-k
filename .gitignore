@@ -1,0 +1,13 @@
+**/build/
+**/.gradle/
+**/.kotlin/
+**/.idea/
+**/local.properties
+**/*.log
+**/__pycache__/
+**/node_modules/
+.env
+.env.*
+*.jks
+*.keystore
+.DS_Store

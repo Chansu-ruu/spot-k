@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4f5">
+  <meta name="description" content="Meet a little more of Korea. Learn what everyday Korean signs mean, one swipe at a time.">
+  <title>케이스팟 K-Spot — Learn Korean from street signs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+KR:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/spot-k-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/spot-k-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="interface.css">
+  <link rel="stylesheet" href="quiz.css">
+  <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="refresh.css">
+  <link rel="stylesheet" href="seoul-daylight.css">
+  <link rel="stylesheet" href="k-sign-game.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="home-refresh.css">
+  <link rel="stylesheet" href="santa-refresh.css">
+  <link rel="stylesheet" href="photo-ui.css">
+  <link rel="stylesheet" href="spot-home.css">
+  <link rel="stylesheet" href="spot-learn.css">
+  <link rel="stylesheet" href="spot-profile.css">
+  <script src="photo-sources.js"></script>
+  <script src="catalog.js" defer></script>
+  <script src="ja-content.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="learning.js" defer></script>
+  <script src="profile.js" defer></script>
+  <script src="profile-views.js" defer></script>
+  <script src="profile-photo.js" defer></script>
+  <script src="pronunciation.js" defer></script>
+  <script src="korean-speech.js" defer></script>
+  <script src="quiz.js" defer></script>
+  <script src="atlas.js" defer></script>
+  <script src="tier-view.js" defer></script>
+  <script src="leaderboard.js" defer></script>
+  <script src="leaderboard-view.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to learning</a>
+  <div class="desktop-shell">
+    <aside class="editorial" aria-label="About K-Spot">
+      <a class="wordmark" href="./index.html" aria-label="K-Spot home"><img class="brand-logo brand-image" src="assets/spot-k-icon.png" alt=""><span>K-Spot</span></a>
+      <div class="editorial-copy">
+        <div class="eyebrow"><span class="tiny-star">✦</span> KOREAN, OUT IN THE WORLD</div>
+        <h1>See the sign.<br>Know the <em>place.</em></h1>
+        <p>Learn Korean from the signs around you.</p>
+      </div>
+      <div class="photo-story" aria-hidden="true">
+        <div class="story-photo story-cafe"><img src="assets/sign-market.jpg" alt=""><span>01 — THE EVERYDAY</span></div>
+        <div class="story-photo story-laundry"><img src="assets/sign-laundry.jpg" alt=""><span lang="ko">한 걸음 더 가까이</span></div>
+        <div class="story-stamp"><span>SMALL SIGNS</span><b>큰 발견</b><span>BIG DISCOVERIES</span></div>
+      </div>
+      <div class="editorial-bottom"><span class="line-mark"></span><span>Study a little. See more.</span><span class="edition">SEOUL & EVERYWHERE</span></div>
+    </aside>
+    <main class="preview-area">
+      <div class="preview-label"><span class="live-dot"></span> PRACTICAL KOREAN FOR EVERYDAY PLACES <span>SIGN SCENES</span></div>
+      <div id="app" class="app-frame" tabindex="-1" aria-label="Korean sign learning app"></div>
+      <p class="preview-footnote">Made for the moments between destinations.</p>
+    </main>
+  </div>
+  <div id="overlay-root"></div>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="no-script">Please enable JavaScript to try the interactive learning experience.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,210 @@
+/* K-Sign's calm, card-based visual system, inspired by the supplied Santa screen. */
+:root {
+  --paper: #f4f4f5;
+  --ink: #292b30;
+  --muted: #777b84;
+  --line: #e6e7ea;
+  --coral: #1769f5;
+  --coral-soft: #eaf1ff;
+  --green: #1769f5;
+  --green-hover: #0a57d6;
+  --sage: #eaf1ff;
+  --santa-blue: #1769f5;
+  --santa-dark-blue: #1b30b0;
+}
+body { background: #ebebed; color: var(--ink); }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 3px solid #1769f5; outline-offset: 3px; }
+.editorial h1 em, .wordmark { color: var(--santa-blue); }
+.brand-logo { background: var(--santa-blue); box-shadow: none; border-radius: 9px; }
+.brand-image { display: block; object-fit: cover; background: transparent; }
+.app-frame { border-color: #dedfe3; border-radius: 21px; box-shadow: 0 24px 60px #2129381c; }
+.app-page, .card-page, .meaning-page, .quiz-page, .collection-page, .atlas-page, .new-home { background: var(--paper); color: var(--ink); }
+.app-header { min-height: 64px; padding: 13px 19px; border-color: var(--line); background: #fff; }
+.app-header h2 { font-size: 21px; font-weight: 800; letter-spacing: -.04em; }
+.app-header .icon-button { background: #f5f5f6; border-color: #ededf0; color: #34363c; }
+.page-body { padding: 20px 18px 28px; }
+.section-eyebrow, .section-title, .atlas-eyebrow { color: var(--ink); letter-spacing: .02em; }
+.primary, .secondary { min-height: 51px; border-radius: 11px; }
+.primary, .primary:hover { background: var(--santa-blue); color: #fff; box-shadow: 0 4px 0 #0b4ebd; }
+.primary:hover { background: #075ee6; }
+.secondary { border: 1px solid #dedfe4; background: #fff; color: var(--ink); box-shadow: none; }
+.secondary:hover { background: #f8f9fb; }
+.tab-bar, .atlas-page .tab-bar, .new-home .tab-bar { gap: 0; padding: 5px 8px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid #e6e7ea; background: #fff; }
+.tab { min-height: 57px; border-radius: 9px; color: #72757e; font-size: 10px; font-weight: 700; }
+.tab.active { background: #edf3ff; color: var(--santa-blue); }
+.tab-icon { display: grid; place-items: center; width: 37px; height: 29px; }
+.tab.active .tab-icon { color: var(--santa-blue); }
+.tab svg { width: 21px; height: 21px; }
+
+/* Home: progress strip, compact score blocks, lesson and review. */
+.santa-home { background: var(--paper); }
+.santa-home-header { display: flex; align-items: center; justify-content: space-between; min-height: 78px; padding: 15px 21px; background: #fff; }
+.santa-wordmark { display: inline-flex; align-items: center; gap: 9px; color: #191b20; font-size: 23px; font-weight: 900; letter-spacing: -.055em; }
+.santa-wordmark img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; }
+.santa-home-header > div { display: flex; align-items: center; gap: 12px; }
+.santa-header-streak { min-width: 58px; min-height: 36px; padding: 5px 10px; border-radius: 18px; background: #f0f1f4; color: #3a3e45; font-size: 13px; font-weight: 850; }
+.santa-header-avatar { display: grid; place-items: center; width: 38px; height: 38px; overflow: hidden; border-radius: 50%; background: #eff2fa; color: var(--santa-blue); }
+.santa-header-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.santa-header-avatar svg { width: 20px; height: 20px; }
+.santa-home-body { padding: 24px 18px 28px; }
+.santa-home-intro { padding: 2px 1px 19px; }
+.santa-home-intro span { color: #5c6068; font-size: 14px; font-weight: 650; }
+.santa-home-intro h2 { margin-top: 8px; color: #292b30; font-size: clamp(20px, 5vw, 24px); font-weight: 850; line-height: 1.2; letter-spacing: -.055em; }
+.santa-dashboard { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.santa-stat-stack { display: grid; gap: 10px; }
+.santa-stat-card { display: flex; flex-direction: column; min-width: 0; min-height: 85px; padding: 15px; border-radius: 9px; background: #fff; }
+.santa-stat-card > span { color: #696c73; font-size: 12px; font-weight: 650; }
+.santa-stat-card strong { display: block; margin-top: auto; color: #26282d; font-size: 25px; font-weight: 850; letter-spacing: -.05em; }
+.santa-stat-card strong small { color: #676b72; font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.santa-stat-main { min-height: 180px; }
+.santa-stat-main strong { font-size: 40px; }
+.santa-stat-track { height: 6px; margin-top: 11px; overflow: hidden; border-radius: 9px; background: #e9ebef; }
+.santa-stat-track i { display: block; height: 100%; background: var(--santa-blue); }
+.santa-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 26px 2px 10px; }
+.santa-section-heading h3 { color: #2b2c31; font-size: 16px; font-weight: 850; letter-spacing: -.04em; }
+.santa-section-heading > span { color: #777b83; font-size: 12px; }
+.santa-lesson-card { position: relative; display: flex; align-items: flex-end; min-height: 182px; overflow: hidden; border-radius: 9px; background: #d3d4d7; isolation: isolate; }
+.santa-lesson-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.santa-lesson-card::before { position: absolute; z-index: 1; inset: 25% 0 0; content: ''; background: linear-gradient(transparent, #17191dcb); pointer-events: none; }
+.santa-lesson-copy { position: relative; z-index: 2; min-width: 0; padding: 20px 13px; color: #fff; }
+.santa-lesson-copy > span { color: #e8e8e8; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+.santa-lesson-copy h3 { margin-top: 6px; color: #fff; font-size: 22px; font-weight: 900; line-height: 1.2; text-shadow: 0 2px 7px #0008; }
+.santa-lesson-copy p { margin-top: 4px; color: #f7f7f7; font-size: 12px; }
+.santa-lesson-start { position: relative; z-index: 3; display: grid; place-items: center; flex: none; width: 53px; height: 53px; margin: 0 16px 17px auto; border: 2px solid #fff; border-radius: 50%; background: var(--santa-blue); color: #fff; box-shadow: 0 5px 15px #0005; }
+.santa-lesson-start svg { width: 23px; height: 23px; }
+.santa-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 11px; }
+.santa-shortcut { display: grid; align-content: center; justify-items: start; gap: 5px; min-width: 0; min-height: 86px; padding: 13px; border-radius: 9px; background: #fff; text-align: left; }
+.santa-shortcut > span { display: grid; place-items: center; width: 25px; height: 25px; color: var(--santa-blue); }
+.santa-shortcut svg { width: 23px; height: 23px; }
+.santa-shortcut strong { color: #2d3035; font-size: 13px; font-weight: 850; }
+.santa-shortcut small { color: #777a82; font-size: 9px; font-weight: 800; letter-spacing: .04em; }
+.santa-review-all { padding: 4px; background: transparent; color: var(--santa-blue); font-size: 12px; font-weight: 800; }
+.santa-review-list { display: grid; gap: 8px; }
+.santa-review-item { display: flex; align-items: center; min-height: 65px; padding: 7px 10px 7px 7px; border-radius: 9px; background: #fff; }
+.santa-review-word { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; background: transparent; text-align: left; }
+.santa-review-word img { width: 48px; height: 48px; flex: none; border-radius: 6px; object-fit: cover; }
+.santa-review-word span { min-width: 0; }
+.santa-review-word strong, .santa-review-word small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.santa-review-word strong { font-size: 14px; font-weight: 850; }
+.santa-review-word small { margin-top: 3px; color: #777b83; font-size: 11px; }
+.santa-review-audio { display: grid; place-items: center; flex: none; width: 35px; height: 35px; border-radius: 50%; background: #edf3ff; color: var(--santa-blue); }
+.santa-review-audio svg { width: 18px; height: 18px; }
+
+/* Keep the home dashboard comfortably within one phone viewport. */
+@media (max-width: 600px) {
+  .santa-home { height: 100dvh; min-height: 0; overflow: hidden; }
+  .santa-home-body { display: grid; grid-template-rows: auto auto auto auto; align-content: space-between; min-height: 0; padding: 16px 18px 14px; overflow: hidden; }
+  .santa-home-intro { padding-bottom: 12px; }
+  .santa-home-intro h2 { margin-top: 5px; font-size: 22px; }
+  .santa-stat-main { min-height: 164px; }
+  .santa-stat-card { min-height: 77px; padding: 12px; }
+  .santa-section-heading { margin: 16px 2px 8px; }
+  .santa-lesson-card { min-height: 164px; }
+  .santa-shortcuts { margin-top: 10px; }
+  .santa-shortcut { min-height: 76px; padding: 11px; }
+}
+
+/* Carry the same blue, white and gray language through every destination. */
+.learn-category-chip.selected { background: var(--santa-blue); border-color: var(--santa-blue); color: #fff; }
+.learn-category-chip, .learn-quick-link .shortcut, .my-links .shortcut { border-color: var(--line); border-radius: 10px; box-shadow: none; }
+.learn-scene { border-radius: 10px; box-shadow: none; }
+.scene-tag { color: var(--santa-blue); }
+.scene-placeholder { background: #d4e3ff; color: var(--santa-blue); }
+.learn-quick-link .shortcut-icon, .my-links .shortcut-icon { background: #edf3ff; color: var(--santa-blue); }
+.study-track span, .quiz-track span, .progress-track span { background: var(--santa-blue); }
+.study-star { color: var(--santa-blue); }
+.study-resources span, .word-block { border-color: var(--line); border-radius: 9px; }
+.sign-card, .deck-card { border-radius: 14px; }
+.sign-card .target-photo { border-radius: 10px; }
+.swipe-choice.dont-know { background: #dc4e5a; box-shadow: 0 4px 0 #ad2e38; }
+.swipe-choice.know-it { background: #22946a; box-shadow: 0 4px 0 #0b7151; }
+.swipe-choice { border-radius: 10px; }
+.meaning-photo, .meaning-card, .meaning-tip, .my-stats > div, .my-pocket-row, .saved-row .saved-word, .favorites-page .saved-word, .quiz-round, .quiz-option, .quiz-recap, .complete-panel, .complete-panel .stat, .setting-section, .collection-summary, .progress-hero { border-radius: 10px; box-shadow: none; }
+.meaning-card, .my-stats > div, .my-pocket-row, .quiz-round, .complete-panel { border: 1px solid var(--line); background: #fff; }
+.meaning-pronunciation, .profile-edit, .my-pocket-all { color: var(--santa-blue); }
+.meaning-audio, .word-audio, .saved-audio, .my-pocket-audio, .quiz-speak { border: 1px solid #dce8ff; background: #edf3ff; color: var(--santa-blue); box-shadow: none; }
+.meaning-tip { border-color: #dce5f7; background: #f2f6ff; }
+.meaning-tip strong, .tip-icon { color: var(--santa-blue); }
+.tip-icon { background: #e0eaff; }
+.meaning-page .page-actions .primary, .quiz-next, .quiz-finish > .primary { background: var(--santa-blue); box-shadow: 0 4px 0 #0b4ebd; }
+.meaning-page .page-actions .primary:hover, .quiz-next:hover { background: #075ee6; }
+.my-profile-icon, .profile-editor-photo, .pocket-placeholder { border-color: #dce7fc; background: #eaf1ff; color: var(--santa-blue); }
+.profile-name-input:focus { border-color: var(--santa-blue); box-shadow: 0 0 0 3px #dce8ff; }
+.my-pocket-row img { border-radius: 7px; }
+.quiz-modes button[aria-pressed=true], .quiz-option.selected { border-color: #86aeff; background: #edf3ff; color: #0f58ca; box-shadow: none; }
+.quiz-round > h3, .quiz-intro h3, .quiz-finish h3 { color: var(--ink); }
+.quiz-photo, .quiz-target { border-radius: 10px; }
+.quiz-option { border: 1px solid var(--line); box-shadow: none; }
+.quiz-photo-meta > span { background: #edf3ff; color: #0f58ca; }
+.quiz-hint-button, .quiz-hint { border-color: #cfdfff; background: #f1f5ff; color: #164fb4; }
+.quiz-score { color: var(--santa-blue); }
+.complete-circle { border-color: #d5e3ff; background: #edf3ff; color: var(--santa-blue); }
+.complete-panel .stat + .stat { border-color: var(--line); background: #f5f7fb; }
+.atlas-page { background: var(--paper); }
+.atlas-hero { border-radius: 10px; background: #e9efff; }
+.atlas-hero-mark, .atlas-eyebrow { color: var(--santa-blue); }
+.atlas-hero p, .atlas-entry-main small { color: #6a6e78; }
+.atlas-tier, .atlas-progress, .atlas-category-tile, .atlas-entry, .atlas-sign-info, .atlas-empty, .atlas-photo-picker { border-radius: 10px; box-shadow: none; }
+.atlas-tier, .atlas-progress, .atlas-category-tile, .atlas-entry, .atlas-sign-info { border: 1px solid var(--line); background: #fff; }
+.atlas-total, .atlas-collection-status span { background: #edf3ff; color: #155ccf; }
+.atlas-tier-foot span:last-child, .atlas-progress span { color: var(--santa-blue); }
+.atlas-track > span { background: var(--santa-blue); }
+.atlas-cat-mark, .atlas-audio, .atlas-photo-placeholder svg { background: #edf3ff; color: var(--santa-blue); }
+.atlas-category-tile:hover { box-shadow: 0 2px 9px #202a4614; }
+.atlas-dock { background: var(--paper); }
+.atlas-page .atlas-cta, .atlas-page .atlas-cta.primary { border-radius: 10px; background: var(--santa-blue); box-shadow: 0 4px 0 #0b4ebd; }
+.atlas-page .atlas-cta.secondary { background: #fff; color: var(--ink); box-shadow: none; }
+.atlas-field input:focus, .atlas-field select:focus { border-color: var(--santa-blue); outline-color: #dce8ff; }
+html[lang="ja"] { font-family: "Noto Sans JP", "Noto Sans KR", sans-serif; }
+html[lang="ja"] body, html[lang="ja"] button, html[lang="ja"] input, html[lang="ja"] select { font-family: "Noto Sans JP", "Noto Sans KR", sans-serif; }
+#explanation-language { min-width: 112px; min-height: 42px; border: 1px solid #dbe1eb; border-radius: 10px; background: #fff; color: #172033; font: inherit; padding: 8px 10px; }
+
+/* Eight collectible emblems gain facets, wings, rays and a crown at higher tiers. */
+.atlas-tier-main > .tier-badge { flex: none; width: 60px; height: 60px; }
+.tier-badge { width: 45px; height: 45px; flex: none; overflow: visible; filter: drop-shadow(0 3px 3px #1b254026); }
+.tier-badge-shield { fill: var(--tier-color); stroke: #ffffffc7; stroke-width: 1.5; }
+.tier-badge-facet { fill: #ffffff24; stroke: #ffffffa6; stroke-width: 1.2; }
+.tier-badge text { fill: #fff; font: 900 25px/1 'Plus Jakarta Sans', sans-serif; paint-order: stroke; stroke: #17213029; stroke-width: 1px; }
+.tier-badge-rays, .tier-badge-wings, .tier-badge-crown { display: none; fill: none; stroke: var(--tier-color); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.tier-badge--iron { filter: none; }
+.tier-badge--iron .tier-badge-facet { opacity: .24; }
+.tier-badge--bronze .tier-badge-facet { opacity: .45; }
+.tier-badge--silver .tier-badge-facet { opacity: .7; }
+.tier-badge--gold .tier-badge-facet, .tier-badge--platinum .tier-badge-facet, .tier-badge--diamond .tier-badge-facet, .tier-badge--master .tier-badge-facet, .tier-badge--challenger .tier-badge-facet { opacity: 1; }
+.tier-badge--gold .tier-badge-rays, .tier-badge--platinum .tier-badge-rays, .tier-badge--diamond .tier-badge-rays, .tier-badge--master .tier-badge-rays, .tier-badge--challenger .tier-badge-rays { display: block; }
+.tier-badge--platinum .tier-badge-wings, .tier-badge--diamond .tier-badge-wings, .tier-badge--master .tier-badge-wings, .tier-badge--challenger .tier-badge-wings { display: block; }
+.tier-badge--master .tier-badge-crown, .tier-badge--challenger .tier-badge-crown { display: block; fill: var(--tier-color); stroke: #fff; stroke-width: 1.2; }
+.tier-badge--challenger { filter: drop-shadow(0 0 5px #ff6a96aa); }
+.tier-badge--challenger .tier-badge-shield { stroke: #ffdf9d; stroke-width: 2.5; }
+.atlas-roadmap { margin-top: 18px; padding: 19px 15px 15px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.atlas-roadmap h3 { font-size: 17px; font-weight: 900; letter-spacing: -.04em; }
+.atlas-roadmap > p { margin: 4px 0 15px; color: var(--muted); font-size: 11px; }
+.atlas-roadmap-list { display: grid; gap: 1px; }
+.atlas-tier-step { display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 7px 2px; border-top: 1px solid #eff0f2; }
+.atlas-tier-step > div { display: grid; min-width: 0; gap: 2px; }
+.atlas-tier-step strong { color: var(--ink); font-size: 13px; }
+.atlas-tier-step span { color: var(--muted); font-size: 10px; }
+.atlas-tier-step > small { margin-left: auto; color: #777b84; font-size: 9px; font-weight: 700; text-align: right; }
+.atlas-tier-step.current { margin-inline: -7px; padding-inline: 9px; border-radius: 8px; background: #eef4ff; }
+.atlas-tier-step.current > small { color: var(--santa-blue); }
+.atlas-tier-step.locked .tier-badge { filter: grayscale(.6); opacity: .7; }
+
+.league-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 3px 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.league-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.league-eyebrow { color: #52627a; font-size: 10px; font-weight: 900; letter-spacing: .04em; white-space: nowrap; }
+.league-demo { padding: 3px 5px; border-radius: 4px; background: #edf3ff; color: var(--santa-blue); font-size: 8px; font-weight: 900; }
+.league-standing { min-width: 0; text-align: right; }
+.league-standing strong { color: var(--santa-blue); font-size: 21px; font-weight: 900; line-height: 1.15; white-space: nowrap; }
+.league-standing strong small { color: #6c7e99; font-size: 11px; font-weight: 800; }
+.league-disclaimer { grid-column: 1 / -1; margin: 0; color: #7f8794; font-size: 9px; line-height: 1.35; }
+
+@media (max-width: 375px) {
+  .santa-home-body { padding-left: 13px; padding-right: 13px; }
+  .santa-stat-card { padding: 12px; }
+  .santa-lesson-copy h3 { font-size: 19px; }
+  .league-standing strong { font-size: 18px; }
+  .league-standing strong small { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary, .secondary, .santa-lesson-start, .santa-shortcut { transition: none; }
+}

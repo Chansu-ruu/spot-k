@@ -1,0 +1,44 @@
+/* Photo-led collection and restrained blue visual system. */
+:root { --paper:#fff; --ink:#14233e; --muted:#7c879a; --santa-blue:#1256f5; --coral:#1256f5; }
+.target-photo .target-outline { fill:none; stroke:#ed1f4f; stroke-width:2; filter:none; }
+.target-photo .target-halo { fill:none; stroke:#fff; stroke-width:4; }
+.app-page,.card-page,.meaning-page,.quiz-page,.atlas-page,.collection-page,.learn-page,.my-page { background:#fff; }
+.app-header { min-height:72px; padding:18px 20px; border-bottom:1px solid #f2f4f8; }
+.app-header h2 { color:#233451; font-size:24px; letter-spacing:-.04em; }
+.tab-bar { position:sticky; bottom:0; z-index:5; box-shadow:0 -4px 18px #1b345508; }
+.tab.active { color:#1256f5; background:#eef4ff; }
+.primary,.atlas-page .atlas-cta.primary { background:#1256f5; border-radius:13px; box-shadow:0 3px 0 #0941c4; }
+.photo-atlas .atlas-body { padding:16px 18px 24px; }
+.collection-banner { display:flex; align-items:center; flex-wrap:wrap; gap:14px; padding:23px 21px 18px; color:#fff; background:linear-gradient(120deg,#031426,#112b52); border-radius:19px; box-shadow:0 9px 24px #0b244d15; }
+.collection-banner>div:first-child { flex:1; }
+.collection-banner small { display:block; color:#bccce2; font-size:11px; margin-bottom:8px; }
+.collection-banner strong { display:block; font-size:34px; line-height:1.1; font-weight:850; }
+.collection-banner .collection-banner-tier strong { font-size:20px; }
+.collection-banner>.tier-badge { width:65px; height:65px; }
+.collection-banner-progress { flex-basis:100%; color:#bdcfe7; font-size:10px; }
+.collection-banner-progress .atlas-track { height:4px; margin-top:9px; background:#ffffff20; }
+.collection-banner-progress .atlas-track>span { background:#5599ff; }
+.collection-tier-guide { margin:12px 0 4px; font-size:11px; color:#718099; }
+.collection-tier-guide summary { padding:6px 0; cursor:pointer; }
+.collection-tier-guide .atlas-roadmap { margin-top:8px; }
+.photo-atlas .atlas-section-heading { margin:20px 0 13px; }
+.photo-atlas .atlas-section-heading h3 { color:#43516b; font-size:16px; font-weight:700; }
+.collection-filters { display:flex; gap:8px; overflow-x:auto; padding-bottom:5px; scrollbar-width:thin; }
+.collection-filter { flex:none; min-height:38px; padding:8px 16px; border:1px solid #e7ebf2; border-radius:22px; color:#53617b; background:white; font-size:12px; }
+.collection-filter[aria-pressed=true] { color:#fff; border-color:#1256f5; background:#1256f5; }
+.collection-photo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:25px 12px; }
+.collection-photo-card { min-width:0; padding:0; background:transparent; text-align:left; }
+.collection-photo-card img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; background:#edf1f6; }
+.collection-photo-card strong { display:block; margin:10px 0 4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#122541; font-size:14px; font-weight:850; }
+.collection-photo-card small,.collection-photo-card time { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#8b95a7; font-size:10px; line-height:1.65; }
+.quiz-round { border:0; padding:10px 0; background:#fff; }
+.quiz-option { min-height:49px; border-radius:11px; border:1px solid #e7ebf2; box-shadow:none; }
+.quiz-option.selected { background:#1256f5; color:#fff; border-color:#1256f5; }
+.quiz-round>h3 { font-size:19px; margin-top:18px; }
+.meaning-card { padding:22px 18px; border:0; border-radius:0; }
+.meaning-photo,.atlas-full-photo,.quiz-photo { border-radius:14px; }
+.atlas-scan-intro { display:none; }
+.atlas-photo-picker { margin-top:0; height:300px; border-radius:14px; border-color:#e6ecf5; }
+.atlas-field input,.atlas-field select { border-radius:11px; }
+.learn-scene { border-radius:17px; }
+@media(max-width:360px) { .collection-photo-grid{gap:20px 9px}.collection-banner{padding:19px 15px}.collection-banner>.tier-badge{width:50px;height:50px} }
